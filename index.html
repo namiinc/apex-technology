@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Technology | Windows Systems & Web Solutions</title>
+  <meta name="description" content="Apex Technology — turning tech headaches into smooth, secure operations. Windows support & web solutions in Oshana, Namibia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Variables ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:      #D62828;
+      --red-dark: #9B1C1C;
+      --red-dim:  rgba(214,40,40,0.12);
+      --bg:       #0C0C0C;
+      --bg2:      #111111;
+      --bg3:      #161616;
+      --border:   rgba(214,40,40,0.18);
+      --white:    #F2F2F2;
+      --muted:    rgba(242,242,242,0.45);
+      --mono:     'Space Mono', monospace;
+      --display:  'Bebas Neue', sans-serif;
+      --body:     'Rajdhani', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--body);
+      font-size: 17px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--red); color: #fff; }
+
+    /* ── Scrollbar ─────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--red); }
+
+    /* ── Utility ───────────────────────────────────────────────────── */
+    .red       { color: var(--red); }
+    .muted     { color: var(--muted); }
+    .mono      { font-family: var(--mono); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--red);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tag::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 1px;
+      background: var(--red);
+    }
+
+    /* ── Diagonal grid background overlay ─────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 38px,
+        rgba(214,40,40,0.025) 38px,
+        rgba(214,40,40,0.025) 39px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       NAV
+    ══════════════════════════════════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(12,12,12,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Logo 2 inline SVG in nav */
+    .nav-logo { display: flex; align-items: center; gap: 0; }
+    .nav-logo svg { height: 36px; width: auto; }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 1px;
+      background: var(--red);
+      transform: scaleX(0);
+      transition: transform 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-cta {
+      background: var(--red);
+      color: #fff !important;
+      padding: 8px 20px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--red-dark) !important; }
+    .nav-cta::after { display: none !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      transition: all 0.3s;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       HERO
+    ══════════════════════════════════════════════════════════════ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 68px;
+      overflow: hidden;
+    }
+
+    /* Large ghost A */
+    #hero::after {
+      content: 'A';
+      font-family: var(--display);
+      font-size: clamp(400px, 55vw, 820px);
+      color: rgba(214,40,40,0.04);
+      position: absolute;
+      right: -60px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      line-height: 1;
+      z-index: 0;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 28px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.35em;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: fadeUp 0.7s ease both;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 32px; height: 1px;
+      background: var(--red);
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(56px, 7vw, 96px);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      margin-bottom: 28px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    h1 span { color: var(--red); }
+
+    .hero-sub {
+      font-size: 19px;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 44px;
+      line-height: 1.65;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      padding: 14px 32px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 14px 32px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-outline:hover { border-color: var(--red); transform: translateY(-2px); }
+
+    /* Hero right: Logo 3 monogram large */
+    .hero-logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeUp 0.7s 0.35s ease both;
+    }
+
+    .hero-logo-wrap svg {
+      width: 100%;
+      max-width: 360px;
+      filter: drop-shadow(0 0 60px rgba(214,40,40,0.25));
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+      animation: pulse 2s infinite;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--red), transparent);
+    }
+
+    /* ── Stats bar ─────────────────────────────────────────────── */
+    .stats-bar {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+    }
+
+    .stats-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat {
+      padding: 32px 24px;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: var(--display);
+      font-size: 48px;
+      color: var(--red);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       SERVICES
+    ══════════════════════════════════════════════════════════════ */
+    #services {
+      position: relative;
+      z-index: 1;
+      padding: 120px 0;
+    }
+
+    .section-header {
+      margin-bottom: 64px;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-size: clamp(40px, 5vw, 64px);
+      letter-spacing: 0.03em;
+      line-height: 1;
+      margin-top: 14px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+
+    .service-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 44px 40px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, background 0.3s;
+      cursor: default;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--red);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover { background: var(--bg3); border-color: rgba(214,40,40,0.4); }
+    .service-card:hover::before { transform: scaleY(1); }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      margin-bottom: 24px;
+      color: var(--red);
+    }
+
+    .service-card h3 {
+      font-family: var(--display);
+      font-size: 28px;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .service-num {
+      position: absolute;
+      top: 20px; right: 28px;
+      font-family: var(--display);
+      font-size: 80px;
+      color: rgba(214,40,40,0.06);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       WHY US
+    ══════════════════════════════════════════════════════════════ */
+    #why {
+      position: relative;
+      z-index: 1;
+      padding: 120px 0;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .why-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-top: 40px;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .why-dot {
+      width: 10px; height: 10px;
+      background: var(--red);
+      flex-shrink: 0;
+      margin-top: 7px;
+      position: relative;
+    }
+
+    .why-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border: 1px solid rgba(214,40,40,0.3);
+    }
+
+    .why-item-title {
+      font-family: var(--body);
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .why-item-text {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Right: large logo 2 */
+    .why-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .why-visual svg {
+      width: 100%;
+      max-width: 440px;
+      opacity: 0.9;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       CONTACT
+    ══════════════════════════════════════════════════════════════ */
+    #contact {
+      position: relative;
+      z-index: 1;
+      padding: 120px 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      margin-top: 60px;
+    }
+
+    .contact-info h3 {
+      font-family: var(--display);
+      font-size: 36px;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      margin-bottom: 40px;
+      font-size: 16px;
+    }
+
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-method {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 24px;
+      border: 1px solid var(--border);
+      background: var(--bg2);
+      text-decoration: none;
+      color: var(--white);
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .contact-method:hover {
+      border-color: var(--red);
+      background: var(--bg3);
+      transform: translateX(4px);
+    }
+
+    .contact-method-icon {
+      width: 44px; height: 44px;
+      background: var(--red-dim);
+      border: 1px solid rgba(214,40,40,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--red);
+    }
+
+    .contact-method-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .contact-method-value {
+      font-family: var(--body);
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    /* Contact form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 14px 18px;
+      font-family: var(--body);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+      -webkit-appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--red);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .form-group select option { background: var(--bg2); }
+
+    .form-submit {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 16px 36px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      align-self: flex-start;
+    }
+
+    .form-submit:hover { background: var(--red-dark); }
+
+    /* ══════════════════════════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════════════════════════ */
+    footer {
+      position: relative;
+      z-index: 1;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 48px 0 32px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-logo svg { height: 28px; width: auto; }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+
+    .footer-location {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-location::before {
+      content: '📍';
+      font-size: 13px;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       ANIMATIONS
+    ══════════════════════════════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50%       { opacity: 1; }
+    }
+
+    /* Intersection Observer reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ══════════════════════════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-logo-wrap { display: none; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: none; }
+      .stat:nth-child(3) { border-top: 1px solid var(--border); }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .why-visual { display: none; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 68px; left: 0; right: 0;
+        background: rgba(12,12,12,0.98);
+        padding: 24px 28px;
+        gap: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .hamburger { display: flex; }
+    }
+
+    @media (max-width: 540px) {
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 52px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo" aria-label="Apex Technology">
+      <!-- Logo 2: Slash Wordmark SVG -->
+      <svg viewBox="0 0 340 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Ghost A behind -->
+        <text x="-10" y="58" font-family="sans-serif" font-size="76" font-weight="900" fill="rgba(214,40,40,0.06)">A</text>
+        <!-- Circuit lines left -->
+        <line x1="0" y1="12" x2="28" y2="12" stroke="#D62828" stroke-width="1" opacity="0.4"/>
+        <circle cx="0" cy="12" r="2" fill="#D62828" opacity="0.4"/>
+        <line x1="0" y1="22" x2="18" y2="22" stroke="#D62828" stroke-width="1" opacity="0.3"/>
+        <circle cx="0" cy="22" r="2" fill="#D62828" opacity="0.3"/>
+        <line x1="0" y1="32" x2="36" y2="32" stroke="#D62828" stroke-width="1" opacity="0.5"/>
+        <circle cx="0" cy="32" r="2" fill="#D62828" opacity="0.5"/>
+        <!-- APEX text -->
+        <text x="42" y="46" font-family="'Rajdhani',sans-serif" font-size="50" font-weight="700" fill="#F2F2F2" letter-spacing="-1">APEX</text>
+        <!-- Slash thick -->
+        <line x1="188" y1="2" x2="202" y2="52" stroke="#D62828" stroke-width="5.5" stroke-linecap="round"/>
+        <!-- Slash thin ghost -->
+        <line x1="196" y1="2" x2="210" y2="52" stroke="#D62828" stroke-width="1.5" opacity="0.4"/>
+        <!-- TECH -->
+        <text x="216" y="30" font-family="'Rajdhani',sans-serif" font-size="20" font-weight="400" fill="rgba(242,242,242,0.4)">TECH</text>
+        <text x="218" y="48" font-family="'Rajdhani',sans-serif" font-size="12" font-weight="300" fill="rgba(242,242,242,0.2)">NOLOGY</text>
+        <!-- Underline -->
+        <line x1="42" y1="54" x2="185" y2="54" stroke="#D62828" stroke-width="2"/>
+      </svg>
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://wa.me/264836799368" class="nav-cta" target="_blank" rel="noopener">WhatsApp Us</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Oshana, Namibia</p>
+      <h1>TURNING TECH <span>HEADACHES</span> INTO SOLUTIONS</h1>
+      <p class="hero-sub">Windows Systems support &amp; Web Solutions that keep your business running smooth, fast, and secure.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Get In Touch
+        </a>
+        <a href="#services" class="btn-outline">
+          Our Services
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Logo 3: A Monogram -->
+    <div class="hero-logo-wrap">
+      <svg viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer orbital ring -->
+        <circle cx="170" cy="170" r="148" stroke="#D62828" stroke-width="1" opacity="0.2"/>
+        <!-- Tick marks -->
+        <g stroke="#D62828" opacity="0.3">
+          <line x1="170" y1="20" x2="170" y2="10" stroke-width="2.5"/>
+          <line x1="170" y1="330" x2="170" y2="320" stroke-width="2.5"/>
+          <line x1="20" y1="170" x2="10" y2="170" stroke-width="2.5"/>
+          <line x1="330" y1="170" x2="320" y2="170" stroke-width="2.5"/>
+        </g>
+        <!-- Small ticks at 45deg -->
+        <g stroke="#D62828" opacity="0.18" stroke-width="1.2">
+          <line x1="65.4" y1="65.4" x2="58.6" y2="58.6"/>
+          <line x1="274.6" y1="65.4" x2="281.4" y2="58.6"/>
+          <line x1="65.4" y1="274.6" x2="58.6" y2="281.4"/>
+          <line x1="274.6" y1="274.6" x2="281.4" y2="281.4"/>
+        </g>
+        <!-- Outer hex border -->
+        <polygon points="170,50 277,110 277,230 170,290 63,230 63,110" stroke="#D62828" stroke-width="1" opacity="0.35" fill="none"/>
+        <!-- Filled hex -->
+        <polygon points="170,55 272,114 272,226 170,285 68,226 68,114" fill="#D62828"/>
+        <!-- Inner hex lines -->
+        <polygon points="170,105 222,134 222,192 170,221 118,192 118,134" stroke="rgba(0,0,0,0.18)" stroke-width="1" fill="none"/>
+        <polygon points="170,140 196,155 196,185 170,200 144,185 144,155" stroke="rgba(0,0,0,0.12)" stroke-width="0.8" fill="none"/>
+        <!-- Diagonal hatch inside hex -->
+        <clipPath id="hexclip">
+          <polygon points="170,55 272,114 272,226 170,285 68,226 68,114"/>
+        </clipPath>
+        <g clip-path="url(#hexclip)" stroke="rgba(0,0,0,0.09)" stroke-width="0.6">
+          <line x1="70" y1="55" x2="270" y2="285"/>
+          <line x1="95" y1="55" x2="295" y2="285"/>
+          <line x1="45" y1="55" x2="245" y2="285"/>
+          <line x1="120" y1="55" x2="320" y2="285"/>
+          <line x1="20" y1="55" x2="220" y2="285"/>
+          <line x1="145" y1="55" x2="345" y2="285"/>
+          <line x1="-5" y1="55" x2="195" y2="285"/>
+        </g>
+        <!-- The A letterform (clipped to hex) -->
+        <g clip-path="url(#hexclip)">
+          <!-- Left stroke of A -->
+          <polygon points="170,80 148,282 164,282 178,92" fill="white"/>
+          <!-- Right stroke of A -->
+          <polygon points="170,80 192,282 176,282 162,92" fill="white"/>
+          <!-- Crossbar white -->
+          <rect x="134" y="188" width="72" height="18" fill="white"/>
+          <!-- Crossbar red cutout centre -->
+          <rect x="150" y="190" width="40" height="14" fill="#D62828"/>
+          <!-- Inner detail lines on strokes -->
+          <line x1="167" y1="98" x2="150" y2="275" stroke="#9B1C1C" stroke-width="1.5" opacity="0.6"/>
+          <line x1="173" y1="98" x2="190" y2="275" stroke="#9B1C1C" stroke-width="1.5" opacity="0.6"/>
+        </g>
+        <!-- Wordmark below badge -->
+        <text x="170" y="318" font-family="'Rajdhani',sans-serif" font-size="16" font-weight="700" fill="rgba(242,242,242,0.5)" text-anchor="middle" letter-spacing="6">APEX TECH</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">SCROLL</div>
+</section>
+
+<!-- ══════════════ STATS ══════════════ -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat reveal">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Client Satisfaction</div>
+    </div>
+    <div class="stat reveal reveal-delay-1">
+      <div class="stat-num">24H</div>
+      <div class="stat-label">Response Time</div>
+    </div>
+    <div class="stat reveal reveal-delay-2">
+      <div class="stat-num">2+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat reveal reveal-delay-3">
+      <div class="stat-num">NAM</div>
+      <div class="stat-label">Proudly Namibian</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SERVICES ══════════════ -->
+<section id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="tag">What We Do</p>
+      <h2>OUR <span class="red">SERVICES</span></h2>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/><line x1="2" y1="10" x2="22" y2="10"/>
+          </svg>
+        </div>
+        <h3>WINDOWS SYSTEMS</h3>
+        <p>Installation, configuration, troubleshooting and maintenance of Windows-based systems. We keep your machines running at peak performance so you never lose a productive day to tech issues.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">02</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <h3>WEB SOLUTIONS</h3>
+        <p>Custom websites and web applications built for Namibian businesses. Clean, mobile-first design that works on any device — helping you establish a professional presence online.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">03</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3>IT SECURITY</h3>
+        <p>Protecting your data and devices from threats. Antivirus setup, secure network configuration, and best-practice guidance to keep your digital operations safe and private.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-num">04</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+          </svg>
+        </div>
+        <h3>SYSTEM SETUP</h3>
+        <p>From brand new machines to full office setups — we handle hardware assembly, OS installation, software configuration, and network connections so you're ready to work from day one.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ WHY US ══════════════ -->
+<section id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div>
+        <div class="reveal">
+          <p class="tag">Why Choose Us</p>
+          <h2>LOCAL EXPERTISE, <span class="red">GLOBAL</span> STANDARDS</h2>
+        </div>
+
+        <ul class="why-list">
+          <li class="why-item reveal reveal-delay-1">
+            <div class="why-dot"></div>
+            <div>
+              <p class="why-item-title">Based in Oshana</p>
+              <p class="why-item-text">We're local — we understand the challenges businesses face in our region and respond fast without expensive travel fees.</p>
+            </div>
+          </li>
+          <li class="why-item reveal reveal-delay-2">
+            <div class="why-dot"></div>
+            <div>
+              <p class="why-item-title">Text & WhatsApp First</p>
+              <p class="why-item-text">Reach us instantly via WhatsApp or SMS at <strong style="color:var(--white)">083 679 9368</strong>. No hold music, no waiting — real support from a real person.</p>
+            </div>
+          </li>
+          <li class="why-item reveal reveal-delay-3">
+            <div class="why-dot"></div>
+            <div>
+              <p class="why-item-title">Transparent &amp; Affordable</p>
+              <p class="why-item-text">No hidden fees. We assess your needs, give you a clear quote, and deliver without surprises. Quality tech support shouldn't break the bank.</p>
+            </div>
+          </li>
+          <li class="why-item reveal reveal-delay-4">
+            <div class="why-dot"></div>
+            <div>
+              <p class="why-item-title">Individuals &amp; Businesses</p>
+              <p class="why-item-text">Whether you're a home user with a stubborn laptop or a business needing a full web presence, we've got the right solution for you.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Logo 2 large in right column -->
+      <div class="why-visual reveal">
+        <svg viewBox="0 0 500 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ghost A -->
+          <text x="-25" y="185" font-family="sans-serif" font-size="240" font-weight="900" fill="rgba(214,40,40,0.05)">A</text>
+          <!-- Circuit lines left -->
+          <line x1="10" y1="48" x2="70" y2="48" stroke="#D62828" stroke-width="1.2" opacity="0.35"/>
+          <circle cx="10" cy="48" r="3" fill="#D62828" opacity="0.35"/>
+          <line x1="10" y1="70" x2="48" y2="70" stroke="#D62828" stroke-width="1.2" opacity="0.28"/>
+          <circle cx="10" cy="70" r="3" fill="#D62828" opacity="0.28"/>
+          <line x1="10" y1="92" x2="80" y2="92" stroke="#D62828" stroke-width="1.2" opacity="0.45"/>
+          <circle cx="10" cy="92" r="3" fill="#D62828" opacity="0.45"/>
+          <line x1="10" y1="114" x2="56" y2="114" stroke="#D62828" stroke-width="1.2" opacity="0.32"/>
+          <circle cx="10" cy="114" r="3" fill="#D62828" opacity="0.32"/>
+          <line x1="10" y1="136" x2="72" y2="136" stroke="#D62828" stroke-width="1.2" opacity="0.4"/>
+          <circle cx="10" cy="136" r="3" fill="#D62828" opacity="0.4"/>
+          <!-- APEX -->
+          <text x="88" y="140" font-family="'Rajdhani',sans-serif" font-size="100" font-weight="700" fill="#F2F2F2" letter-spacing="-2">APEX</text>
+          <!-- Slash thick -->
+          <line x1="372" y1="18" x2="398" y2="162" stroke="#D62828" stroke-width="8" stroke-linecap="round"/>
+          <!-- Slash thin -->
+          <line x1="386" y1="18" x2="412" y2="162" stroke="#D62828" stroke-width="2" opacity="0.4"/>
+          <!-- TECH -->
+          <text x="420" y="82" font-family="'Rajdhani',sans-serif" font-size="36" font-weight="400" fill="rgba(242,242,242,0.38)">TECH</text>
+          <text x="423" y="118" font-family="'Rajdhani',sans-serif" font-size="22" font-weight="300" fill="rgba(242,242,242,0.2)">NOLOGY</text>
+          <!-- Underline -->
+          <line x1="88" y1="158" x2="368" y2="158" stroke="#D62828" stroke-width="3"/>
+          <!-- Tagline -->
+          <text x="90" y="175" font-family="'Space Mono',monospace" font-size="11" fill="rgba(242,242,242,0.25)" letter-spacing="3">ENGINEERING THE FUTURE</text>
+          <!-- EST tag -->
+          <line x1="492" y1="24" x2="492" y2="156" stroke="#D62828" stroke-width="1" opacity="0.15"/>
+          <text x="498" y="80" font-family="'Space Mono',monospace" font-size="10" font-weight="700" fill="rgba(214,40,40,0.45)">EST.</text>
+          <text x="498" y="96" font-family="'Space Mono',monospace" font-size="10" font-weight="700" fill="rgba(214,40,40,0.45)">MMX</text>
+          <text x="498" y="112" font-family="'Space Mono',monospace" font-size="10" font-weight="700" fill="rgba(214,40,40,0.45)">XV</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="tag">Reach Out</p>
+      <h2>GET IN <span class="red">TOUCH</span></h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>TEXT OR WHATSAPP US</h3>
+        <p>We don't do phone calls — reach us via WhatsApp or SMS and we'll get back to you promptly. Based in Oshana, serving all of Namibia.</p>
+
+        <div class="contact-methods">
+          <a href="https://wa.me/264836799368" class="contact-method" target="_blank" rel="noopener">
+            <div class="contact-method-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="contact-method-label">WhatsApp</p>
+              <p class="contact-method-value">083 679 9368</p>
+            </div>
+          </a>
+
+          <a href="sms:+264836799368" class="contact-method">
+            <div class="contact-method-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="contact-method-label">SMS</p>
+              <p class="contact-method-value">083 679 9368</p>
+            </div>
+          </a>
+
+          <div class="contact-method" style="cursor:default;">
+            <div class="contact-method-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <p class="contact-method-label">Location</p>
+              <p class="contact-method-value">Oshana, Namibia</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enquiry form -->
+      <div class="reveal reveal-delay-1">
+        <form class="contact-form" onsubmit="handleForm(event)">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. John Mutonga" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">WhatsApp / Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="e.g. 081 234 5678" required />
+          </div>
+          <div class="form-group">
+            <label for="service">Service Needed</label>
+            <select id="service" name="service">
+              <option value="">Select a service...</option>
+              <option>Windows Systems Support</option>
+              <option>Web Solutions</option>
+              <option>IT Security</option>
+              <option>System Setup</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Briefly describe what you need help with..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">
+            Send via WhatsApp →
+          </button>
+          <p style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:8px;letter-spacing:0.1em;">
+            This will open WhatsApp with your message pre-filled.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <svg viewBox="0 0 220 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="8" x2="18" y2="8" stroke="#D62828" stroke-width="1" opacity="0.4"/>
+        <circle cx="0" cy="8" r="1.5" fill="#D62828" opacity="0.4"/>
+        <line x1="0" y1="18" x2="12" y2="18" stroke="#D62828" stroke-width="1" opacity="0.3"/>
+        <circle cx="0" cy="18" r="1.5" fill="#D62828" opacity="0.3"/>
+        <line x1="0" y1="28" x2="20" y2="28" stroke="#D62828" stroke-width="1" opacity="0.5"/>
+        <circle cx="0" cy="28" r="1.5" fill="#D62828" opacity="0.5"/>
+        <text x="26" y="30" font-family="'Rajdhani',sans-serif" font-size="32" font-weight="700" fill="#F2F2F2" letter-spacing="-0.5">APEX</text>
+        <line x1="118" y1="2" x2="128" y2="34" stroke="#D62828" stroke-width="4.5" stroke-linecap="round"/>
+        <text x="134" y="18" font-family="'Rajdhani',sans-serif" font-size="14" font-weight="400" fill="rgba(242,242,242,0.35)">TECH</text>
+        <text x="135" y="32" font-family="'Rajdhani',sans-serif" font-size="9" fill="rgba(242,242,242,0.2)">NOLOGY</text>
+        <line x1="26" y1="36" x2="115" y2="36" stroke="#D62828" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <p class="footer-copy">© 2025 APEX TECHNOLOGY. ALL RIGHTS RESERVED.</p>
+    <p class="footer-location">Oshana, Namibia</p>
+  </div>
+</footer>
+
+<!-- ══════════════ JS ══════════════ -->
+<script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('nav-links');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  // Close on link click
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Intersection Observer for scroll reveals
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // WhatsApp form handler
+  function handleForm(e) {
+    e.preventDefault();
+    const name    = document.getElementById('name').value;
+    const phone   = document.getElementById('phone').value;
+    const service = document.getElementById('service').value;
+    const msg     = document.getElementById('message').value;
+    const text = encodeURIComponent(
+      `Hi Apex Technology! 👋\n\nName: ${name}\nPhone: ${phone}\nService: ${service || 'Not specified'}\n\nMessage: ${msg}`
+    );
+    window.open(`https://wa.me/264836799368?text=${text}`, '_blank');
+  }
+</script>
+</body>
+</html>
